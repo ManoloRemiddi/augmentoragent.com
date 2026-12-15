@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/style.css?v=16">
   <style>
     .doc-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; }
-    @media (max-width: 900px) { .doc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .doc-grid { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; } }
     .arch-box {
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.7;
       background: #050505; border: 1px solid rgba(255,255,255,0.07);
@@ -73,7 +73,7 @@
 
   <div id="scroll-content">
     <div class="shell" style="padding-top:7rem;padding-bottom:4rem;max-width:82rem;">
-      <aside class="callout" style="max-width:none;margin:0 0 2rem;padding:1.5rem"><h2>Installing the current complete preview?</h2><p><a href="https://github.com/ManoloRemiddi/augmentor-agent/blob/main/docs/COMPLETE-INSTALL.md">Use the Desktop + Browser 0.2.9 installation guide</a> for DSH, plugins, optional Resonant Voice and dual memory. <a href="index.html#installation">Download the complete release.</a> The manual below describes the separate legacy Browser 0.1.32 package. Do not mix their companions.</p></aside>
+      <aside class="callout" style="max-width:none;margin:0 0 2rem;padding:1.5rem"><h2>Installing the current complete preview?</h2><p><a href="https://github.com/ManoloRemiddi/augmentor-agent/blob/main/docs/COMPLETE-INSTALL.md">Use the Desktop + Browser installation guide for 0.2.13 preview 3</a> for DSH, plugins, optional Resonant Voice and dual memory. <a href="index.html#installation">Download the complete release.</a> The manual below describes the separate legacy Browser 0.1.32 package. Do not mix their companions.</p></aside>
 <p class="breadcrumb"><a href="index.html">Home</a> / Architecture &amp; Install</p>
       <h1 class="section-head">Browser 0.1.32 · Architecture &amp; install</h1>
       <p class="section-lead">The honest, technical picture: two pieces, one loopback pipe, your DSH as the runtime. Nothing below requires modifying DeepSeek Harness.</p>
