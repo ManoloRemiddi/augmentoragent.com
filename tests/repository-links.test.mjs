@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = 'https://github.com/ManoloRemiddi/augmentor-agent';
-const release = 'https://github.com/ManoloRemiddi/augmentor-agent/releases/download/v0.2.13-complete-preview.3/';
+const release = 'https://github.com/ManoloRemiddi/augmentor-agent/releases/download/v0.2.14-preview.1/';
 const pages = readdirSync(root).filter(name => name.endsWith('.html'));
 const read = name => readFileSync(path.join(root, name), 'utf8');
 
@@ -18,10 +18,12 @@ test('current source, license contact and installation guides use the canonical 
     assert.ok(!html.includes(repo + '-history'), `${name}: private history is not a public destination`);
     assert.ok(!html.includes(repo + '-app/blob/main/docs/COMPLETE-INSTALL.md'), `${name}: use the current install guide`);
   }
-  assert.ok(read('docs.html').includes(`project is ${repo}.`));
+  assert.ok(read('docs.html').includes(`project is <a href="${repo}">`));
+  assert.match(read('docs.html'), /New profiles use Augmentor Harness \(Pi\)/);
+  assert.doesNotMatch(read('docs.html'), /powered by DSH|Browser 0\.1\.32/);
   const html = read('index.html');
   assert.ok(html.includes(`href="${repo}"`));
-  assert.ok(html.includes(`href="${repo}/blob/main/docs/COMPLETE-INSTALL.md"`));
+  assert.ok(html.includes(`href="${repo}/blob/v0.2.14-preview.1/docs/LINUX-PACKAGES.md"`));
   assert.ok(read('licensing.html').includes(`${repo}/issues/new?title=Augmentor%20resale%20permission%20request`));
 });
 
@@ -30,8 +32,17 @@ test('copy button selects the updated prompt and exact existing release assets',
   const prompt = html.match(/<textarea\b[^>]*id="desktop-install-prompt"[^>]*>([\s\S]*?)<\/textarea>/)?.[1];
   assert.ok(prompt, 'installation prompt exists');
   assert.ok(prompt.includes(`project is ${repo}.`));
-  assert.ok(prompt.includes(`${repo}/blob/main/docs/COMPLETE-INSTALL.md`));
-  assert.ok(prompt.includes(`${release}augmentor-0.2.13-complete-preview.3.tar.gz`));
+  assert.ok(prompt.includes(`${repo}/blob/v0.2.14-preview.1/docs/LINUX-PACKAGES.md`));
+  for (const asset of ['augmentor-runtime_0.2.14_amd64.deb','augmentor-desktop_0.2.14_amd64.deb','augmentor-browser-0.2.14.zip']) {
+    assert.ok(prompt.includes(release + asset));
+    assert.ok(html.includes('href="' + release + asset + '"'));
+  }
+  for (const [page, files] of [['windows.html', ['Augmentor-0.2.14-windows-x64-preview.exe','Augmentor-0.2.14-windows-arm64-preview.exe']], ['macos.html', ['augmentor-desktop-0.2.14-macos-arm64-preview.dmg']]]) {
+    for (const file of [...files,'SHA256SUMS']) {
+      const link = 'href="' + release + file + '"';
+      assert.ok(html.includes(link) && read(page).includes(link), file);
+    }
+  }
   assert.ok(prompt.includes(`${release}SHA256SUMS`));
   assert.ok(prompt.includes('canonical application repository'));
   assert.match(html, /class="[^"]*copy-install[^"]*" data-copy="desktop-install-prompt"/);
@@ -83,4 +94,14 @@ test('dated collection and current standalone releases remain distinct', () => {
   assert.ok(html.includes('augmentor-plugins-2026.09.14-SHA256SUMS'));
   assert.ok(html.includes('reselling Augmentor requires written permission'));
   assert.ok(html.includes('Earlier MIT releases retain their original terms'));
+});
+
+test('current downloads describe Handy dictation and text replies consistently', () => {
+  for (const name of ['index.html', 'windows.html', 'macos.html']) {
+    const html = read(name);
+    assert.match(html, /Handy/);
+    assert.match(html, /replies in text|replies are text/i);
+    assert.doesNotMatch(html, /speech playback|Breeze-TTS|Resonant Voice|Open Anyway|Run anyway/i);
+  }
+  assert.match(read('skins.html'), /dictate with Handy/);
 });

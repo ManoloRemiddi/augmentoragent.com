@@ -5,13 +5,15 @@
 
 # augmentoragent.com
 
-Official website for **Augmentor Agent** — real browser hands for DeepSeek Harness.
-Published with **GitHub Pages** from the `main` branch (repo root), served at
-<https://augmentoragent.com>.
+Official website for **Augmentor Agent**, published with GitHub Pages from the
+root of `main` at <https://augmentoragent.com>.
 
-The current complete preview combines native Desktop, a matching Chromium extension,
-DSH, required plugins and optional local voice/dual-memory engines. The installer
-and exact qualification scope are linked from the landing page.
+The [0.2.14 preview](https://github.com/ManoloRemiddi/augmentor-agent/releases/tag/v0.2.14-preview.1)
+pairs Desktop with Browser. New profiles use Augmentor Harness (Pi). Existing
+DSH users can retain their setup. Handy provides dictation and replies are text.
+Windows requires a clean profile. The Debian runtime and desktop packages must
+match. Keep older download URLs only in dated records or clearly labeled
+legacy sections.
 
 ## Repo layout
 
@@ -65,6 +67,10 @@ built from verified, unmodified individual packages in the
 When publishing a new collection, update its manifest and guide, verify the
 archive, publish the release, then update the website’s version labels and links.
 Preview status and setup limitations must remain visible before download.
+
+## Historical release records
+
+The dated entries below describe earlier downloads and tests.
 
 ## September 20 complete preview
 
