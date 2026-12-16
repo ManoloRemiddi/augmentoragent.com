@@ -8,8 +8,9 @@
 Official website for **Augmentor Agent**, published with GitHub Pages from the
 root of `main` at <https://augmentoragent.com>.
 
-The [0.2.14 preview](https://github.com/ManoloRemiddi/augmentor-agent/releases/tag/v0.2.14-preview.1)
-pairs Desktop with Browser. New profiles use Augmentor Harness (Pi). Existing
+The [0.2.15 preview](https://github.com/ManoloRemiddi/augmentor-agent/releases/tag/v0.2.15-preview.1)
+pairs Desktop with Browser on Windows and Debian. Apple silicon remains on the
+[0.2.14 preview](https://github.com/ManoloRemiddi/augmentor-agent/releases/tag/v0.2.14-preview.1). New profiles use Augmentor Harness (Pi). Existing
 DSH users can retain their setup. Handy provides dictation and replies are text.
 Windows requires a clean profile. The Debian runtime and desktop packages must
 match. Keep older download URLs only in dated records or clearly labeled
