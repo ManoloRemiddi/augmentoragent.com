@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = 'https://github.com/ManoloRemiddi/augmentor-agent';
-const release = 'https://github.com/ManoloRemiddi/augmentor-agent/releases/download/v0.2.16-preview.1/';
+const release = 'https://github.com/ManoloRemiddi/augmentor-agent/releases/download/v0.2.17-preview.1/';
 const pages = readdirSync(root).filter(name => name.endsWith('.html'));
 const read = name => readFileSync(path.join(root, name), 'utf8');
 
@@ -19,11 +19,11 @@ test('current source, license contact and installation guides use the canonical 
     assert.ok(!html.includes(repo + '-app/blob/main/docs/COMPLETE-INSTALL.md'), `${name}: use the current install guide`);
   }
   assert.ok(read('docs.html').includes(`project is <a href="${repo}">`));
-  assert.match(read('docs.html'), /New profiles use Augmentor Harness \(Pi\)/);
+  assert.match(read('docs.html'), /New Linux and Windows profiles use DSH/);
   assert.doesNotMatch(read('docs.html'), /powered by DSH|Browser 0\.1\.32/);
   const html = read('index.html');
   assert.ok(html.includes(`href="${repo}"`));
-  assert.ok(html.includes(`href="${repo}/blob/v0.2.16-preview.1/docs/LINUX-PACKAGES.md"`));
+  assert.ok(html.includes(`href="${repo}/blob/v0.2.17-preview.1/docs/LINUX-PACKAGES.md"`));
   assert.ok(read('licensing.html').includes(`${repo}/issues/new?title=Augmentor%20resale%20permission%20request`));
 });
 
@@ -32,12 +32,12 @@ test('copy button selects the updated prompt and exact existing release assets',
   const prompt = html.match(/<textarea\b[^>]*id="desktop-install-prompt"[^>]*>([\s\S]*?)<\/textarea>/)?.[1];
   assert.ok(prompt, 'installation prompt exists');
   assert.ok(prompt.includes(`project is ${repo}.`));
-  assert.ok(prompt.includes(`${repo}/blob/v0.2.16-preview.1/docs/LINUX-PACKAGES.md`));
-  for (const asset of ['augmentor-runtime_0.2.16_amd64.deb','augmentor-desktop_0.2.16_amd64.deb','augmentor-browser-0.2.16.zip']) {
+  assert.ok(prompt.includes(`${repo}/blob/v0.2.17-preview.1/docs/LINUX-PACKAGES.md`));
+  for (const asset of ['augmentor-runtime_0.2.17_amd64.deb','augmentor-desktop_0.2.17_amd64.deb','augmentor-browser-0.2.17.zip']) {
     assert.ok(prompt.includes(release + asset));
     assert.ok(html.includes('href="' + release + asset + '"'));
   }
-  for (const [page, files] of [['windows.html', ['Augmentor-0.2.16-windows-x64-preview.exe','Augmentor-0.2.16-windows-arm64-preview.exe']], ['macos.html', ['augmentor-desktop-0.2.14-macos-arm64-preview.dmg']]]) {
+  for (const [page, files] of [['windows.html', ['Augmentor-0.2.17-windows-x64-preview.exe','Augmentor-0.2.17-windows-arm64-preview.exe']], ['macos.html', ['augmentor-desktop-0.2.14-macos-arm64-preview.dmg']]]) {
     for (const file of [...files,'SHA256SUMS']) {
       const base = page === 'macos.html' ? repo + '/releases/download/v0.2.14-preview.1/' : release;
       const link = 'href="' + base + file + '"';
