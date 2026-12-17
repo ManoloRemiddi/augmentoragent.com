@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>Augmentor Agent · Architecture & Install · augmentoragent.com</title>
-  <meta name="description" content="Augmentor Agent 0.2.15 for Debian and Windows, 0.2.14 for Apple silicon Macs. Connect your model to Desktop and Browser with Augmentor Harness (Pi) or DSH.">
+  <meta name="description" content="Augmentor Agent 0.2.16 for Debian and Windows, 0.2.14 for Apple silicon Macs. Connect your model to Desktop and Browser with Augmentor Harness (Pi) or DSH.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,9 +80,10 @@
 <p>New profiles use Augmentor Harness (Pi). You choose a local model server or a cloud provider. Existing DSH users can keep their setup. Handy turns speech into draft text and Augmentor replies in text.</p>
 <h2 id="trust" class="h3sec">Where your data goes</h2>
 <p>The extension talks to a companion on your computer. Your selected model provider receives requests, which can include content from your browser. Review the provider, connected tools and access settings before working with private data.</p>
+<p>On Windows and Debian, Augmentor 0.2.16 disables DSH session reporting, plugin inventory uploads and background account balance checks when it starts the managed DSH web service. A separately started DSH server keeps its own settings. Local inference does not prevent tools or plugins from using the network.</p>
 <h2 id="components" class="h3sec">Matching versions</h2>
 <p>Keep the extension and companion on the same release. On Windows and Mac, use the extension folder prepared by Browser setup. On Debian, download the matching Browser ZIP and follow the Linux guide. Keep the unpacked folder in place.</p>
-<h2 id="install" class="h3sec">Install Augmentor</h2><p>The current Desktop and Browser project is <a href="https://github.com/ManoloRemiddi/augmentor-agent">on GitHub</a>. Use 0.2.15 on Windows and Debian, or 0.2.14 on Mac. Follow the guide for <a href="https://github.com/ManoloRemiddi/augmentor-agent/blob/v0.2.15-preview.1/docs/LINUX-PACKAGES.md">Debian 13</a>, <a href="macos.html">Apple silicon</a> or <a href="windows.html">Windows 11</a>.</p><h3 id="updates" class="h3sec">Existing installations</h3><p>Keep profiles, chats and credentials. Read your platform guide before replacing an older version. Windows requires a clean profile.</p>
+<h2 id="install" class="h3sec">Install Augmentor</h2><p>The current Desktop and Browser project is <a href="https://github.com/ManoloRemiddi/augmentor-agent">on GitHub</a>. Use 0.2.16 on Windows and Debian, or 0.2.14 on Mac. Follow the guide for <a href="https://github.com/ManoloRemiddi/augmentor-agent/blob/v0.2.16-preview.1/docs/LINUX-PACKAGES.md">Debian 13</a>, <a href="macos.html">Apple silicon</a> or <a href="windows.html">Windows 11</a>.</p><h3 id="updates" class="h3sec">Existing installations</h3><p>Keep profiles, chats and credentials. Read your platform guide before replacing an older version. Windows requires a clean profile.</p>
 
 <h2 id="faq" class="h3sec">Common questions</h2>
 <h3>Do I need a DeepSeek account?</h3>
