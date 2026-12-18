@@ -19,7 +19,7 @@ test('current source, license contact and installation guides use the canonical 
     assert.ok(!html.includes(repo + '-app/blob/main/docs/COMPLETE-INSTALL.md'), `${name}: use the current install guide`);
   }
   assert.ok(read('docs.html').includes(`project is <a href="${repo}">`));
-  assert.match(read('docs.html'), /New Linux and Windows profiles use DSH/);
+  assert.match(read('docs.html'), /New profiles use DSH on all three platforms/);
   assert.doesNotMatch(read('docs.html'), /powered by DSH|Browser 0\.1\.32/);
   const html = read('index.html');
   assert.ok(html.includes(`href="${repo}"`));
@@ -37,9 +37,9 @@ test('copy button selects the updated prompt and exact existing release assets',
     assert.ok(prompt.includes(release + asset));
     assert.ok(html.includes('href="' + release + asset + '"'));
   }
-  for (const [page, files] of [['windows.html', ['Augmentor-0.2.17-windows-x64-preview.exe','Augmentor-0.2.17-windows-arm64-preview.exe']], ['macos.html', ['augmentor-desktop-0.2.14-macos-arm64-preview.dmg']]]) {
+  for (const [page, files] of [['windows.html', ['Augmentor-0.2.17-windows-x64-preview.exe','Augmentor-0.2.17-windows-arm64-preview.exe']], ['macos.html', ['augmentor-desktop-0.2.17-macos-arm64-preview.dmg']]]) {
     for (const file of [...files,'SHA256SUMS']) {
-      const base = page === 'macos.html' ? repo + '/releases/download/v0.2.14-preview.1/' : release;
+      const base = page === 'macos.html' ? repo + '/releases/download/v0.2.17-macos-preview.1/' : release;
       const link = 'href="' + base + file + '"';
       assert.ok(html.includes(link) && read(page).includes(link), file);
     }
@@ -107,11 +107,18 @@ test('current downloads describe Handy dictation and text replies consistently',
   assert.match(read('skins.html'), /dictate with Handy/);
 });
 
-test('installation evidence distinguishes the tested candidate from the public Mac download', () => {
-  const docs = read('docs.html');
-  assert.match(docs, /id="installation-tests"/);
-  assert.match(docs, /Debian 13 x64 and Windows 11 x64/);
-  assert.match(docs, /0\.2\.17 candidate/);
-  assert.match(docs, /public Mac preview<\/a> remains on 0\.2\.14/);
-  for (const page of pages) assert.ok(!read(page).includes('/download/v0.2.17-macos-preview.1/'));
+test('Mac and desktop guides agree on the bundled engine and local privacy limits', () => {
+  for (const page of ['index.html', 'docs.html', 'macos.html', 'desktop.html']) {
+    assert.match(read(page), /New profiles use DSH/);
+    assert.doesNotMatch(read(page), /0\.2\.14|defaults to Pi|New profiles use Pi/);
+  }
+  assert.match(read('macos.html'), /Tools, plugins and model servers can still use the network/);
+});
+
+test('the installation record distinguishes hardware tests and their limits', () => {
+  const section = read('docs.html').split('id="installation-tests"')[1].split('<h2')[0];
+  assert.match(section, /Debian 13 x64 and Windows 11 x64/);
+  assert.match(section, /rebooted and continued a saved DSH conversation/);
+  assert.match(section, /Apple silicon.*rollback and reinstallation/);
+  assert.match(section, /cannot rule out every transmission/);
 });
