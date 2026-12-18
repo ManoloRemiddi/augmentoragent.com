@@ -106,3 +106,12 @@ test('current downloads describe Handy dictation and text replies consistently',
   }
   assert.match(read('skins.html'), /dictate with Handy/);
 });
+
+test('installation evidence distinguishes the tested candidate from the public Mac download', () => {
+  const docs = read('docs.html');
+  assert.match(docs, /id="installation-tests"/);
+  assert.match(docs, /Debian 13 x64 and Windows 11 x64/);
+  assert.match(docs, /0\.2\.17 candidate/);
+  assert.match(docs, /public Mac preview<\/a> remains on 0\.2\.14/);
+  for (const page of pages) assert.ok(!read(page).includes('/download/v0.2.17-macos-preview.1/'));
+});
